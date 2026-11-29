@@ -16,9 +16,9 @@
   </header>
   <main class="page-wrap legal-content">
     <h1 class="page-title">Ampersense — Privacy Policy</h1>
-    <p class="meta">Version: 1.6 · Effective date: 28 listopada 2026 r. / 28 November 2026</p>
+    <p class="meta">Version: 1.7 · Effective date: 29 listopada 2026 r. / 29 November 2026</p>
     <h2 class="lang-heading" id="pl">Polski</h2>
-<div class="intro-block"><p>Wersja: 1.6 Data wejścia w życie: 28 listopada 2026 r.</p>
+<div class="intro-block"><p>Wersja: 1.7 Data wejścia w życie: 29 listopada 2026 r.</p>
 <p>Niniejsza Polityka prywatności opisuje, w jaki sposób przetwarzane są dane w związku z aplikacją Ampersense (dalej: „Aplikacja”) na obsługiwanych platformach (w szczególności Android i iOS, a także — w zakresie udostępnionym — Web, Windows, Linux i macOS).</p>
 <p>Polityka nie zastępuje Regulaminu Aplikacji. Regulamin: <a href="https://adrianmogielnicki.github.io/AmperSense/legal/terms.html" rel="noopener noreferrer">https://adrianmogielnicki.github.io/AmperSense/legal/terms.html</a></p>
 <p>Aktualna wersja niniejszej Polityki: <a href="https://adrianmogielnicki.github.io/AmperSense/legal/privacy.html" rel="noopener noreferrer">https://adrianmogielnicki.github.io/AmperSense/legal/privacy.html</a> oraz w Aplikacji: Ustawienia → Informacje prawne → Polityka prywatności. Dokument można zapisać lub wydrukować (strona WWW).</p></div>
@@ -85,7 +85,19 @@ amstudio.labs@gmail.com</p>
 </section>
 <section id="pl-5">
 <h2>5. BLUETOOTH (BLE)</h2>
-<ol><li>Aplikacja używa Bluetooth Low Energy, aby wyszukiwać, identyfikować i łączyć się z kompatybilnymi urządzeniami Użytkownika (w szczególności wybranymi układami z rodziny ESP32).</li><li>Lokalnie mogą być przetwarzane: nazwa urządzenia, identyfikator urządzenia, UUID usługi i charakterystyk oraz dane wymieniane jako tekst UTF-8 z firmware Użytkownika.</li><li>Na Androidzie Aplikacja żąda uprawnień Bluetooth (wyszukiwanie urządzeń i połączenie), a w określonych konfiguracjach systemu także uprawnienia lokalizacji na czas skanowania (patrz pkt 6).</li><li>Połączenie BLE/MQTT jest sesyjne względem aktywnego korzystania z Aplikacji (w szczególności ekranu Dashboardu). Gdy Aplikacja przechodzi w tło lub ekran jest zablokowany, Android może ograniczyć lub zakończyć komunikację. Wydanie Google Play (STANDARD) nie uruchamia własnej usługi Foreground Service w celu utrzymywania połączenia. Celem uprawnień Bluetooth i lokalizacji nie jest śledzenie Użytkownika, lecz lokalna komunikacja z wybranym urządzeniem podczas korzystania z funkcji. Próbki Chart obejmują wyłącznie wartości faktycznie odebrane przez Aplikację; brak automatycznej synchronizacji pomiarów utraconych w czasie rozłączenia.</li></ol>
+<ol><li>Aplikacja używa Bluetooth Low Energy, aby wyszukiwać, identyfikować i łączyć się z kompatybilnymi urządzeniami Użytkownika (w szczególności wybranymi układami z rodziny ESP32).</li><li>Lokalnie mogą być przetwarzane: nazwa urządzenia, identyfikator urządzenia, UUID usługi i charakterystyk oraz dane wymieniane jako tekst UTF-8 z firmware Użytkownika.</li><li>Na Androidzie Aplikacja żąda uprawnień Bluetooth (wyszukiwanie urządzeń i połączenie), a w określonych konfiguracjach systemu także uprawnienia lokalizacji na czas skanowania (patrz pkt 6).</li><li>Połączenie BLE/MQTT jest sesyjne względem aktywnego korzystania z Aplikacji (w szczególności ekranu Dashboardu). Gdy Aplikacja przechodzi w tło lub ekran jest zablokowany, Android może ograniczyć lub zakończyć komunikację. Wydanie Google Play (STANDARD) nie uruchamia własnej usługi Foreground Service w celu utrzymywania połączenia. Celem uprawnień Bluetooth i lokalizacji nie jest śledzenie Użytkownika, lecz lokalna komunikacja z wybranym urządzeniem podczas korzystania z funkcji. Próbki Wykresu (Chart) obejmują wyłącznie wartości faktycznie odebrane przez Aplikację (w tym próbki przekazane po ponownym połączeniu, gdy włączone jest opcjonalne buforowanie na mikrokontrolerze — patrz pkt 4a).</li></ol>
+<p>4a. Opcjonalne buforowanie pomiarów Wykresu (Chart History Sync): Generator</p>
+<p class="address">może włączyć zapisywanie próbek w pamięci RAM mikrokontrolera ESP32<br>
+(do 120 próbek na Wykres), także gdy telefon jest rozłączony. Po<br>
+ponownym połączeniu Aplikacja może automatycznie odebrać dostępne<br>
+zaległe próbki z tego bufora (BLE lub MQTT). Nie jest to usługa<br>
+chmurowa ani Foreground Service Androida. Ograniczenia: przepełnienie<br>
+bufora usuwa najstarsze próbki; restart mikrokontrolera kasuje<br>
+niezsynchronizowaną pamięć RAM; nie gwarantuje się odzyskania wszystkich<br>
+pomiarów ani ciągłej transmisji. Bez włączonego buforowania (lub przy<br>
+starszym firmware) Wykres przechowuje tylko próbki odebrane w trakcie<br>
+aktywnego połączenia. Terminal nie ma analogicznej synchronizacji<br>
+zaległych komunikatów.</p>
 </section>
 <section id="pl-6">
 <h2>6. LOKALIZACJA</h2>
@@ -223,7 +235,7 @@ f) podmioty publiczne — gdy obowiązek wynika z prawa.</p>
 <p>Polityka prywatności: <a href="https://adrianmogielnicki.github.io/AmperSense/legal/privacy.html" rel="noopener noreferrer">https://adrianmogielnicki.github.io/AmperSense/legal/privacy.html</a></p>
 </section>
 <h2 class="lang-heading" id="en">English</h2>
-<div class="intro-block"><p>Version: 1.6 Effective date: 28 November 2026</p>
+<div class="intro-block"><p>Version: 1.7 Effective date: 29 November 2026</p>
 <p>This Privacy Policy describes how data are processed in connection with the Ampersense application (the “App”) on supported platforms (in particular Android and iOS, and — where made available — Web, Windows, Linux and macOS).</p>
 <p>This Policy does not replace the App’s Terms of Use: <a href="https://adrianmogielnicki.github.io/AmperSense/legal/terms.html" rel="noopener noreferrer">https://adrianmogielnicki.github.io/AmperSense/legal/terms.html</a></p>
 <p>Current version of this Policy: <a href="https://adrianmogielnicki.github.io/AmperSense/legal/privacy.html" rel="noopener noreferrer">https://adrianmogielnicki.github.io/AmperSense/legal/privacy.html</a> and in the App: Settings → Legal → Privacy Policy. You may save or print this document (web page).</p></div>
@@ -290,7 +302,16 @@ amstudio.labs@gmail.com</p>
 </section>
 <section id="en-5">
 <h2>5. BLUETOOTH (BLE)</h2>
-<ol><li>The App uses Bluetooth Low Energy to discover, identify and connect to compatible devices (in particular selected ESP32-family boards).</li><li>Processed locally may include: device name, device identifier, service and characteristic UUIDs, and UTF-8 text exchanged with the user’s firmware.</li><li>On Android the App requests Bluetooth permissions (scanning and connecting) and, in certain system configurations, location permission for the duration of scanning (section 6).</li><li>BLE/MQTT connectivity is session-based relative to active use of the App (in particular the Dashboard screen). When the App is backgrounded or the screen is locked, Android may restrict or end communication. The Google Play (STANDARD) release does not run Ampersense’s own Foreground Service to keep a connection alive. Bluetooth and location permissions are for local device communication while using those features, not for user tracking. Chart samples are only values the App actually received; samples missed while disconnected are not synced automatically.</li></ol>
+<ol><li>The App uses Bluetooth Low Energy to discover, identify and connect to compatible devices (in particular selected ESP32-family boards).</li><li>Processed locally may include: device name, device identifier, service and characteristic UUIDs, and UTF-8 text exchanged with the user’s firmware.</li><li>On Android the App requests Bluetooth permissions (scanning and connecting) and, in certain system configurations, location permission for the duration of scanning (section 6).</li><li>BLE/MQTT connectivity is session-based relative to active use of the App (in particular the Dashboard screen). When the App is backgrounded or the screen is locked, Android may restrict or end communication. The Google Play (STANDARD) release does not run Ampersense’s own Foreground Service to keep a connection alive. Bluetooth and location permissions are for local device communication while using those features, not for user tracking. Chart samples are only values the App actually received (including samples delivered after reconnect when optional microcontroller buffering is enabled — see section 4a).</li></ol>
+<p>4a. Optional Chart History Sync: the Generator may enable recording of Chart</p>
+<p class="address">samples in ESP32 RAM (up to 120 samples per Chart) while the phone is<br>
+disconnected. After reconnect, the App may automatically receive available<br>
+backlog samples from that buffer (BLE or MQTT). This is not a cloud service<br>
+and is not an Android Foreground Service. Limits: buffer overflow drops the<br>
+oldest samples; restarting the microcontroller clears unsynced RAM; recovery<br>
+of every measurement and continuous transmission are not guaranteed. Without<br>
+buffering (or with older firmware) a Chart stores only samples received<br>
+during an active link. Terminal has no equivalent backlog sync.</p>
 </section>
 <section id="en-6">
 <h2>6. LOCATION</h2>
